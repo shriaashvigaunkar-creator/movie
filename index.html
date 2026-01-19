@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <h1>Movie Ticket Booking System</h1>
+</div>
+
+<div class="container">
+    <h2>Add / Update Booking</h2>
+
+    <input type="hidden" id="editIndex">
+
+    <label>Movie Name</label>
+    <input type="text" id="movie">
+
+    <label>Customer Name</label>
+    <input type="text" id="customer">
+
+    <label>No. of Tickets</label>
+    <input type="number" id="tickets">
+
+    <button onclick="saveBooking()">Save Booking</button>
+</div>
+
+<div class="table-container">
+    <h2>Booking Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Movie</th>
+                <th>Customer</th>
+                <th>Tickets</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="bookingTable"></tbody>
+    </table>
+</div>
+
+<script>
+let bookings = [];
+
+function saveBooking() {
+    let movie = document.getElementById("movie").value;
+    let customer = document.getElementById("customer").value;
+    let tickets = document.getElementById("tickets").value;
+    let editIndex = document.getElementById("editIndex").value;
+
+    if (movie === "" || customer === "" || tickets === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (editIndex === "") {
+        bookings.push({ movie, customer, tickets });
+    } else {
+        bookings[editIndex] = { movie, customer, tickets };
+        document.getElementById("editIndex").value = "";
+    }
+
+    clearForm();
+    showBookings();
+}
+
+function showBookings() {
+    let table = document.getElementById("bookingTable");
+    table.innerHTML = "";
+
+    bookings.forEach((b, index) => {
+        table.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${b.movie}</td>
+            <td>${b.customer}</td>
+            <td>${b.tickets}</td>
+            <td>
+                <button onclick="editBooking(${index})">Edit</button>
+                <button onclick="deleteBooking(${index})" class="del">Delete</button>
+            </td>
+        </tr>`;
+    });
+}
+
+function editBooking(index) {
+    document.getElementById("movie").value = bookings[index].movie;
+    document.getElementById("customer").value = bookings[index].customer;
+    document.getElementById("tickets").value = bookings[index].tickets;
+    document.getElementById("editIndex").value = index;
+}
+
+function deleteBooking(index) {
+    bookings.splice(index, 1);
+    showBookings();
+}
+
+function clearForm() {
+    document.getElementById("movie").value = "";
+    document.getElementById("customer").value = "";
+    document.getElementById("tickets").value = "";
+}
+</script>
+
+</body>
+</html>
